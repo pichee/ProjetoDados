@@ -1,0 +1,6 @@
+.env
+.csv
+.parquet
+
+datalake/*
+!datalake/.gitkeep

@@ -1,0 +1,6 @@
+pandas
+requests
+python-dotenv
+google-api-python-client
+apache-airflow
+isodate

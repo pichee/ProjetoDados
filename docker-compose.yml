@@ -1,0 +1,19 @@
+services:
+  airflow:
+    image: apache/airflow:2.7.2
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./datalake:/opt/datalake
+      - ./requirements.txt:/requirements.txt
+      - .env:/opt/airflow/.env
+
+    ports:
+      - "8080:8080"
+    command: >
+      bash -c "pip install --no-cache-dir -r /requirements.txt && airflow standalone
+      && users create --username teste --firstname R --lastname Teste --role Admin --email rteste@example.com --password 1234"
+
